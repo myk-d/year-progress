@@ -1,6 +1,6 @@
 # Remove Footer Links
 
-Status: specified Epic: — (repo-tracked) Updated: 2026-12-16
+Status: shipped Epic: — (repo-tracked) Updated: 2026-12-16
 
 ## Summary
 
@@ -81,3 +81,4 @@ _(Regression update on ship: remove Flow 4 "External footer links" from `docs/pr
 
 - 2026-12-16 — Initial spec drafted via `/feature-new`.
 - 2026-12-16 — Status set to `specified` and added to `features/index.md` (tracked in repo, Focus disabled).
+- 2026-12-16 — Implemented S1 on branch `md/remove-footer-links`; status set to `shipped`.

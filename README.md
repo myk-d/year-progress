@@ -9,10 +9,8 @@ Year Progress Tracker is a simple and visually engaging web app that shows how m
 - 🏞 **Dynamic Progress Bar**: A sleek, responsive progress bar that updates daily.
 - 📊 **Accurate Calculations**: Handles both leap and common years using Day.js plugins.
 - 🖼 **Modern Design**: Clean UI with beautiful SVG assets for a professional feel.
--  **Links to Projects**:
+- **Links to Projects**:
   - [Year Progress](https://year-progresss.web.app/): Learn more about the creator’s work.
-  - [Quirk Symbols](https://quirksymbols.web.app/): Funny website.
-  - [GitHub Repository](https://github.com/Mykola-Dzoban/year-progress): Explore and contribute to the source code.
 
 ---
 

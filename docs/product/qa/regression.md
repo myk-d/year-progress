@@ -37,19 +37,9 @@ Updated: 2026-12-16
 - **Expected:**
   - Main progress block stays centered vertically and horizontally.
   - Progress bar (`w-80`, 320px) fits inside `390px` mobile width without horizontal overflow.
-  - Fixed bottom-right footer icons do not overlap the progress bar on standard mobile/desktop heights.
+  - No fixed bottom-right footer links or external icons are rendered.
 
-## 4. External footer links
-- **Mode:** `browser`
-- **Automated coverage:** none
-- **Steps:**
-  1. Inspect the two icon links in the bottom-right corner (`src/App.tsx`).
-  2. Verify `href`, `target="_blank"`, and `rel="noreferrer"`.
-- **Expected:**
-  - Beaver icon links to `https://quirksymbols.web.app/`.
-  - GitHub icon links to the project repository *(currently `https://github.com/Mykola-Dzoban/year-progress`)* and opens in a new tab.
-
-## 5. Browser metadata & favicon
+## 4. Browser metadata & favicon
 - **Mode:** `browser`
 - **Automated coverage:** none
 - **Steps:**

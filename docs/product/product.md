@@ -31,6 +31,5 @@ A fast, minimalist web utility that shows the passage of time at a glance, start
 ## Key Flows
 1. **View year progress:** Open `/` → see logo, `<year> Year Progress` title, today's date (`DD.MM.YYYY`), `day/total`, percentage, and filled progress bar (`src/App.tsx`).
 2. **Leap vs. common year calculation:** Render in a 365-day or 366-day year → total days and bar fill reflect `dayjs().isLeapYear()` (`src/App.tsx`).
-3. **Responsive viewport rendering:** Open on mobile (`390×844`) or desktop (`1440×900`) → centered full-height layout (`h-svh`) with fixed bottom-right links and no horizontal overflow (`src/App.tsx`).
-4. **Open external footer links:** Click Quirk Symbols (beaver) or GitHub icon → opens destination in a new tab with `rel="noreferrer"` (`src/App.tsx`).
-5. **Browser metadata & favicon:** Load app → tab shows `Year Progress by MD`, `public/logo.svg` favicon, and `#FAFEFF` theme color (`public/index.html`).
+3. **Responsive viewport rendering:** Open on mobile (`390×844`) or desktop (`1440×900`) → centered full-height layout (`h-svh`) with no horizontal overflow (`src/App.tsx`).
+4. **Browser metadata & favicon:** Load app → tab shows `Year Progress by MD`, `public/logo.svg` favicon, and `#FAFEFF` theme color (`public/index.html`).

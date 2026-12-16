@@ -8,8 +8,7 @@ Updated: 2026-12-16
 | Year Progress Percentage | partial | `src/App.tsx` | — | — | Bug on line 28: missing `* 100` (renders `0.xxxx%` instead of `xx.xxxx%`); calculated once on mount |
 | Visual Progress Bar | shipped | `src/App.tsx` | — | — | Two-segment horizontal bar (`w-80`, `h-10`, `#001247` / `#adebff`) |
 | Leap Year Detection | shipped | `src/App.tsx` | — | — | Uses `dayjs/plugin/isLeapYear` (365 vs 366 days) |
-| External Links Footer | shipped | `src/App.tsx` | `docs/product/features/remove-footer-links.md` | — | Scheduled for removal in `remove-footer-links` |
-| Remove Footer Links | specified | `src/App.tsx`, `README.md` | `docs/product/features/remove-footer-links.md` | — | Remove Quirk Symbols & GitHub UI/README links; keep `github.svg` for rebranding |
+| Remove Footer Links | shipped | `src/App.tsx`, `README.md` | `docs/product/features/remove-footer-links.md` | — | Removed Quirk Symbols & GitHub UI/README links and `beaver.svg`; kept `github.svg` for rebranding |
 | Static Hosting & CI | shipped | `firebase.json`, `.github/workflows/` | — | — | Firebase Hosting deploy on `main` merge and PR previews |
 | Full Rebranding | idea | — | — | — | New visual identity, naming, logo, and typography |
 | Additional Time Scales | idea | — | — | — | Month, week, day progress and custom events/deadlines |
