@@ -1,8 +1,6 @@
 import dayjs from 'dayjs';
 import dayOfYear from 'dayjs/plugin/dayOfYear';
 import isLeapYear from 'dayjs/plugin/isLeapYear';
-import beaver from './assets/beaver.svg';
-import github from './assets/github.svg';
 import logo from './assets/logo.svg';
 
 dayjs.extend(dayOfYear);
@@ -43,14 +41,6 @@ function App() {
 						}}
 					/>
 				</div>
-			</div>
-			<div className="fixed bottom-4 right-4 flex items-center gap-3">
-				<a href="https://quirksymbols.web.app/" target="_blank" rel="noreferrer">
-					<img src={beaver} alt="Beaver" className="" />
-				</a>
-				<a href="https://github.com/Mykola-Dzoban/year-progress" target="_blank" rel="noreferrer">
-					<img src={github} alt="Github" />
-				</a>
 			</div>
 		</div>
 	);
