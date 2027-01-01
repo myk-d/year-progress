@@ -1,6 +1,6 @@
 # Elapsed — Rebranding & Swiss-Grid Redesign
 
-Status: specified Epic: — (repo-tracked) Updated: 2027-01-01
+Status: shipped Epic: — (repo-tracked) Updated: 2027-01-01
 
 ## Summary
 
@@ -130,3 +130,4 @@ Test scenarios (qa):
 - 2026-12-16 — Initial spec drafted via `/feature-new` after visual brand selection (`Elapsed`).
 - 2026-12-16 — Status set to `specified` and added to `features/index.md` (tracked in repo, Focus disabled).
 - 2027-01-01 — S2 implemented: `src/lib/progress.ts`, `src/hooks/useNow.ts`, unit tests; current page wired to them (percentage bug fixed, date shown as `DD MMM YYYY`), Day.js removed.
+- 2027-01-01 — S3 merged (PR #4): Elapsed brand identity, Swiss-grid UI (`Header`, `ElapsedMark`, `ProgressReadout`), Light/Dark theme (`useTheme` + pre-paint script), OG/Twitter meta tags, `useTheme.test.ts`; status set to `shipped`.

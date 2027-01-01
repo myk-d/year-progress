@@ -2,7 +2,7 @@
 
 Updated: 2027-01-01
 
-> Unit tests: `npm test` (`src/lib/progress.test.ts`, `src/hooks/useNow.test.ts`). Required build gate: `npx tsc --noEmit && npm run build`.
+> Unit tests: `npm test` (`src/lib/progress.test.ts`, `src/hooks/useNow.test.ts`, `src/hooks/useTheme.test.ts`). Required build gate: `npx tsc --noEmit && npm run build`.
 
 ## 1. View year progress
 - **Mode:** `browser`
@@ -11,12 +11,10 @@ Updated: 2027-01-01
   1. Open `/` in a browser.
   2. Inspect the centered card and console/network output.
 - **Expected:**
-  - Logo SVG renders with no broken image.
-  - Heading shows `<currentYear> Year Progress`.
-  - Date matches local today in `DD MMM YYYY` format.
-  - Fraction shows `<dayOfYear>/<365|366>`.
-  - Percentage matches the share of the year elapsed by time (0–100, four decimals, `%`) and updates every second without reload.
-  - Progress bar renders filled (`#001247`) and remaining (`#adebff`) segments proportional to the percentage.
+  - Elapsed SVG mark + `ELAPSED` wordmark and `YEAR` scale render in `<header>`.
+  - Metadata shows `<currentYear> · DAY <dayOfYear> / <365|366>` and `<DD MMM YYYY> · <daysLeft>D LEFT`.
+  - Percentage matches the share of the year elapsed by time (0–100, four decimals truncated, `%`) and updates every second without reload.
+  - Precision progress bar (`role="progressbar"`) renders ink fill, signal-orange needle, and `Q1 / Q2 / Q3 / Q4 / 100%` ticks.
   - Zero console errors or failed asset requests.
 
 ## 2. Leap vs. common year calculation
@@ -32,19 +30,25 @@ Updated: 2027-01-01
 - **Mode:** `browser`
 - **Automated coverage:** none
 - **Steps:**
-  1. Resize viewport to `1440×900`, `1024×768`, and `390×844`.
+  1. Resize viewport to `1440×900`, `768×1024`, and `375×812`.
   2. Inspect layout alignment and scrollbars.
 - **Expected:**
-  - Main progress block stays centered vertically and horizontally.
-  - Progress bar (`w-80`, 320px) fits inside `390px` mobile width without horizontal overflow.
-  - No fixed bottom-right footer links or external icons are rendered.
+  - Centered instrument card (`max-w-[680px]`) fits cleanly at all viewports with zero horizontal overflow.
+  - Metadata stacks cleanly below the hero percentage on narrow mobile screens.
 
-## 4. Browser metadata & favicon
+## 4. Light/Dark theme persistence
+- **Mode:** `auto` + `browser`
+- **Automated coverage:** `src/hooks/useTheme.test.ts` (`npm test`)
+- **Steps:**
+  1. Click the theme toggle button in the header, then reload `/`.
+- **Expected:**
+  - Theme switches immediately between Light (`#F6F5F0`) and Dark (`#0E0F12`), persists in `localStorage['elapsed-theme']`, and reloads without theme flash.
+
+## 5. Browser metadata, favicon & GitHub link
 - **Mode:** `browser`
 - **Automated coverage:** none
 - **Steps:**
-  1. Load `/` and inspect `<head>` / browser tab.
+  1. Load `/` and inspect `<head>` and header GitHub link.
 - **Expected:**
-  - Document title is `Year Progress by MD`.
-  - Favicon loads `/logo.svg` (HTTP 200).
-  - `<meta name="theme-color" content="#FAFEFF">` is present.
+  - Document title is `Elapsed — Year Progress`, favicon loads `/logo.svg` (HTTP 200), light/dark `theme-color` and OG/Twitter tags are present.
+  - Header GitHub icon links to `https://github.com/myk-d/year-progress` with `target="_blank" rel="noreferrer"`.

@@ -1,3 +1,7 @@
+import type { TimeScale } from './scale';
+
+export type { TimeScale };
+
 export interface YearProgress {
 	year: number;
 	/** Share of the year elapsed, 0–100, unrounded. */
@@ -11,9 +15,34 @@ export interface YearProgress {
 	dateLabel: string;
 }
 
+export interface ScaleProgress {
+	scale: TimeScale;
+	label: string;
+	/** Share of the interval elapsed, 0–100, unrounded. */
+	percentage: number;
+	primaryMeta: string;
+	secondaryMeta: string;
+	ticks: string[];
+}
+
 // Fixed table: Intl with en-GB returns "Sept".
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MS_PER_DAY = 86_400_000;
+const MS_PER_MINUTE = 60_000;
+
+const pad2 = (value: number) => String(value).padStart(2, '0');
+
+function formatDateLabel(year: number, month: number, date: number): string {
+	return `${pad2(date)} ${MONTHS[month]} ${year}`;
+}
+
+function getIsoWeekNumber(year: number, month: number, date: number): number {
+	const utcDate = new Date(Date.UTC(year, month, date));
+	const isoDay = utcDate.getUTCDay() || 7;
+	utcDate.setUTCDate(utcDate.getUTCDate() + 4 - isoDay);
+	const isoYearStart = Date.UTC(utcDate.getUTCFullYear(), 0, 1);
+	return Math.ceil(((utcDate.getTime() - isoYearStart) / MS_PER_DAY + 1) / 7);
+}
 
 export function getYearProgress(now: Date): YearProgress {
 	const year = now.getFullYear();
@@ -34,8 +63,100 @@ export function getYearProgress(now: Date): YearProgress {
 		dayOfYear,
 		totalDays,
 		daysLeft: totalDays - dayOfYear,
-		dateLabel: `${String(date).padStart(2, '0')} ${MONTHS[month]} ${year}`,
+		dateLabel: formatDateLabel(year, month, date),
 	};
+}
+
+function getMonthScaleProgress(now: Date): ScaleProgress {
+	const year = now.getFullYear();
+	const month = now.getMonth();
+	const date = now.getDate();
+
+	const start = new Date(year, month, 1).getTime();
+	const end = new Date(year, month + 1, 1).getTime();
+	const totalDays = (Date.UTC(year, month + 1, 1) - Date.UTC(year, month, 1)) / MS_PER_DAY;
+	const daysLeft = totalDays - date;
+	const dateLabel = formatDateLabel(year, month, date);
+
+	return {
+		scale: 'month',
+		label: `${MONTHS[month]} ${year} Month Progress`,
+		percentage: ((now.getTime() - start) / (end - start)) * 100,
+		primaryMeta: `${MONTHS[month].toUpperCase()} ${year} · DAY ${date} / ${totalDays}`,
+		secondaryMeta: `${dateLabel} · ${daysLeft}D LEFT`,
+		ticks: ['W1', 'W2', 'W3', 'W4', '100%'],
+	};
+}
+
+function getWeekScaleProgress(now: Date): ScaleProgress {
+	const year = now.getFullYear();
+	const month = now.getMonth();
+	const date = now.getDate();
+
+	// ISO 8601 week: Monday = 1 .. Sunday = 7.
+	const dayOfWeek = ((now.getDay() + 6) % 7) + 1;
+	const mondayDate = date - (dayOfWeek - 1);
+	const start = new Date(year, month, mondayDate).getTime();
+	const end = new Date(year, month, mondayDate + 7).getTime();
+	const weekLabel = pad2(getIsoWeekNumber(year, month, date));
+	const daysLeft = 7 - dayOfWeek;
+	const dateLabel = formatDateLabel(year, month, date);
+
+	return {
+		scale: 'week',
+		label: `Week ${weekLabel} Progress`,
+		percentage: ((now.getTime() - start) / (end - start)) * 100,
+		primaryMeta: `WEEK ${weekLabel} · DAY ${dayOfWeek} / 7`,
+		secondaryMeta: `${dateLabel} · ${daysLeft}D LEFT`,
+		ticks: ['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN'],
+	};
+}
+
+function getDayScaleProgress(now: Date): ScaleProgress {
+	const year = now.getFullYear();
+	const month = now.getMonth();
+	const date = now.getDate();
+
+	const start = new Date(year, month, date).getTime();
+	const end = new Date(year, month, date + 1).getTime();
+	const remainingMs = Math.max(0, end - now.getTime());
+	const totalMinutesLeft = Math.floor(remainingMs / MS_PER_MINUTE);
+	const hoursLeft = Math.floor(totalMinutesLeft / 60);
+	const minutesLeft = totalMinutesLeft % 60;
+	const dateLabel = formatDateLabel(year, month, date);
+	const timeLabel = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+
+	return {
+		scale: 'day',
+		label: 'Day Progress',
+		percentage: ((now.getTime() - start) / (end - start)) * 100,
+		primaryMeta: `${dateLabel} · ${timeLabel}`,
+		secondaryMeta: `${pad2(hoursLeft)}H ${pad2(minutesLeft)}M LEFT`,
+		ticks: ['00', '06', '12', '18', '24'],
+	};
+}
+
+export function getScaleProgress(scale: TimeScale, now: Date): ScaleProgress {
+	switch (scale) {
+		case 'month':
+			return getMonthScaleProgress(now);
+		case 'week':
+			return getWeekScaleProgress(now);
+		case 'day':
+			return getDayScaleProgress(now);
+		case 'year':
+		default: {
+			const { year, percentage, dayOfYear, totalDays, daysLeft, dateLabel } = getYearProgress(now);
+			return {
+				scale: 'year',
+				label: `${year} Year Progress`,
+				percentage,
+				primaryMeta: `${year} · DAY ${dayOfYear} / ${totalDays}`,
+				secondaryMeta: `${dateLabel} · ${daysLeft}D LEFT`,
+				ticks: ['Q1', 'Q2', 'Q3', 'Q4', '100%'],
+			};
+		}
+	}
 }
 
 /** Four decimals, truncated, so 100.0000 never shows before the new year. */
