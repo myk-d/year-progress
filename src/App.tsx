@@ -1,11 +1,14 @@
+import { EmbedPanel } from './components/EmbedPanel';
+import { EmbedView } from './components/EmbedView';
 import { Header } from './components/Header';
 import { ProgressReadout } from './components/ProgressReadout';
 import { useNow } from './hooks/useNow';
 import { useScale } from './hooks/useScale';
 import { useTheme } from './hooks/useTheme';
+import { isEmbedPath } from './lib/embed';
 import { formatPercentage, getScaleProgress } from './lib/progress';
 
-function App() {
+function MainApp() {
 	const now = useNow();
 	const { scale, setScale } = useScale();
 	const { theme, toggleTheme } = useTheme();
@@ -38,8 +41,16 @@ function App() {
 					/>
 				</main>
 			</div>
+			<EmbedPanel currentScale={scale} appTheme={theme} now={now} />
 		</div>
 	);
+}
+
+function App() {
+	if (isEmbedPath(window.location.pathname)) {
+		return <EmbedView />;
+	}
+	return <MainApp />;
 }
 
 export default App;
