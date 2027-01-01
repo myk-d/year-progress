@@ -1,6 +1,11 @@
 import type { TimeScale } from './scale';
+import type { ClockFormat, Decimals } from './settings';
 
 export type { TimeScale };
+
+export interface ScaleProgressOptions {
+	clockFormat?: ClockFormat;
+}
 
 export interface YearProgress {
 	year: number;
@@ -112,7 +117,16 @@ function getWeekScaleProgress(now: Date): ScaleProgress {
 	};
 }
 
-function getDayScaleProgress(now: Date): ScaleProgress {
+function formatClockTime(hours: number, minutes: number, clockFormat: ClockFormat): string {
+	if (clockFormat === '12h') {
+		const period = hours >= 12 ? 'PM' : 'AM';
+		const hour12 = hours % 12 || 12;
+		return `${hour12}:${pad2(minutes)} ${period}`;
+	}
+	return `${pad2(hours)}:${pad2(minutes)}`;
+}
+
+function getDayScaleProgress(now: Date, clockFormat: ClockFormat = '24h'): ScaleProgress {
 	const year = now.getFullYear();
 	const month = now.getMonth();
 	const date = now.getDate();
@@ -124,7 +138,7 @@ function getDayScaleProgress(now: Date): ScaleProgress {
 	const hoursLeft = Math.floor(totalMinutesLeft / 60);
 	const minutesLeft = totalMinutesLeft % 60;
 	const dateLabel = formatDateLabel(year, month, date);
-	const timeLabel = `${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+	const timeLabel = formatClockTime(now.getHours(), now.getMinutes(), clockFormat);
 
 	return {
 		scale: 'day',
@@ -136,14 +150,18 @@ function getDayScaleProgress(now: Date): ScaleProgress {
 	};
 }
 
-export function getScaleProgress(scale: TimeScale, now: Date): ScaleProgress {
+export function getScaleProgress(
+	scale: TimeScale,
+	now: Date,
+	options?: ScaleProgressOptions,
+): ScaleProgress {
 	switch (scale) {
 		case 'month':
 			return getMonthScaleProgress(now);
 		case 'week':
 			return getWeekScaleProgress(now);
 		case 'day':
-			return getDayScaleProgress(now);
+			return getDayScaleProgress(now, options?.clockFormat ?? '24h');
 		case 'year':
 		default: {
 			const { year, percentage, dayOfYear, totalDays, daysLeft, dateLabel } = getYearProgress(now);
@@ -159,7 +177,8 @@ export function getScaleProgress(scale: TimeScale, now: Date): ScaleProgress {
 	}
 }
 
-/** Four decimals, truncated, so 100.0000 never shows before the new year. */
-export function formatPercentage(value: number): string {
-	return (Math.floor(value * 10_000) / 10_000).toFixed(4);
+/** Truncated to `decimals` places, so 100 never shows before the interval ends. */
+export function formatPercentage(value: number, decimals: Decimals = 4): string {
+	const factor = 10 ** decimals;
+	return (Math.floor(value * factor) / factor).toFixed(decimals);
 }

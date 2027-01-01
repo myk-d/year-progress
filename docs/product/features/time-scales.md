@@ -1,5 +1,5 @@
 # Additional Time Scales (Year, Month, Week, Day)
-Status: specified   Epic: — (repo-tracked)   Updated: 2027-01-01
+Status: shipped   Epic: — (repo-tracked)   Updated: 2027-01-01
 
 ## Summary
 Expand **Elapsed** from a single year-progress view to four built-in time scales — **Year**, **Month**, **Week** (ISO 8601, Mon→Sun), and **Day** — switched directly from the top instrument header and synced with the `?scale=` URL query parameter. Reuses the existing `ProgressReadout` component and lays the exact `?scale=` contract needed by the upcoming embeddable widget.
@@ -93,3 +93,4 @@ Test scenarios (qa):
 ## History
 - 2027-01-01 — Initial spec drafted via `/feature-new`.
 - 2027-01-01 — Status set to `specified` and added to `features/index.md` (tracked in repo, Focus disabled).
+- 2027-01-01 — Shipped on `main` (PR #5: Year/Month/Week/Day engine, header switcher, `?scale=` URL sync, 30 tests passing).

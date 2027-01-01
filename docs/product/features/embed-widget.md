@@ -1,5 +1,5 @@
 # Embeddable Widget (`/embed`)
-Status: specified   Epic: — (repo-tracked)   Updated: 2027-01-01
+Status: shipped   Epic: — (repo-tracked)   Updated: 2027-01-01
 
 ## Summary
 Add a standalone `/embed` route that renders **Elapsed** as a lightweight, zero-chrome widget in two variants (`card` and `compact`), configurable via URL query parameters (`scale`, `theme`, `variant`, `bg=transparent`). Add a clean **Embed** panel on the main page so anyone can customize options, preview the widget live, and copy a ready-to-paste `<iframe>` snippet, plus Firebase Hosting SPA rewrite so `/embed` resolves cleanly in production.
@@ -97,3 +97,4 @@ Test scenarios (qa):
 ## History
 - 2027-01-01 — Initial spec drafted via `/feature-new`.
 - 2027-01-01 — Status set to `specified` and added to `features/index.md` (tracked in repo, Focus disabled).
+- 2027-01-01 — Shipped on `main` (PR #6: `/embed` route with `card`/`compact` variants, theme/transparent params, Firebase SPA rewrite, in-app `EmbedPanel` builder, 34 tests passing).
