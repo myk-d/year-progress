@@ -27,13 +27,24 @@
 		<script>
 			(function () {
 				try {
-					var stored = localStorage.getItem('elapsed-theme');
-					var dark =
-						stored === 'dark' ||
-						(stored !== 'light' &&
-							window.matchMedia &&
-							window.matchMedia('(prefers-color-scheme: dark)').matches);
-					if (dark) document.documentElement.classList.add('dark');
+					var isEmbed = /^\/embed\/?$/i.test(window.location.pathname);
+					var params = isEmbed ? new URLSearchParams(window.location.search) : null;
+					var embedTheme = params ? (params.get('theme') || '').toLowerCase() : '';
+					var prefersDark =
+						window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+					if (isEmbed) {
+						if ((params.get('bg') || '').toLowerCase() === 'transparent') {
+							document.documentElement.classList.add('embed-transparent');
+						}
+						var embedDark =
+							embedTheme === 'dark' || (embedTheme !== 'light' && prefersDark);
+						if (embedDark) document.documentElement.classList.add('dark');
+					} else {
+						var stored = localStorage.getItem('elapsed-theme');
+						var dark = stored === 'dark' || (stored !== 'light' && prefersDark);
+						if (dark) document.documentElement.classList.add('dark');
+					}
 				} catch (e) {}
 			})();
 		</script>
