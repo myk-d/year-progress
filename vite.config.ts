@@ -8,5 +8,7 @@ export default defineConfig({
 	},
 	test: {
 		environment: 'node',
+		// A zone with DST, so calendar and elapsed-time math are tested against clock shifts.
+		env: { TZ: 'Europe/Kyiv' },
 	},
 });

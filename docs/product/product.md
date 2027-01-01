@@ -1,6 +1,6 @@
 # Year Progress — Product Base
 
-Updated: 2026-12-16
+Updated: 2027-01-01
 
 ## Vision
 A fast, minimalist web utility that shows the passage of time at a glance, starting with current year progress. Built to feel calm, accurate, and visually refined — easy to use personally, share with others, and eventually embed as a lightweight widget under a refreshed brand.
@@ -23,13 +23,13 @@ A fast, minimalist web utility that shows the passage of time at a glance, start
 5. **Strict scope** — expand only around time-progress views, sharing, and embeddable widgets; never bloat into productivity/task management.
 
 ## Glossary
-- **Year Progress:** Share of the current calendar year elapsed so far (`dayOfYear / daysInYear`), shown as a fraction, percentage, and progress bar.
-- **Day of Year:** 1-based index of the current local date in the calendar year (`1–365`, or `1–366` in leap years) via Day.js `dayOfYear`.
+- **Year Progress:** Share of the current calendar year elapsed so far, continuous to the millisecond (`(now - startOfYear) / (startOfNextYear - startOfYear) * 100`, local time), shown as a percentage (four decimals, truncated) and progress bar.
+- **Day of Year:** 1-based index of the current local date in the calendar year (`1–365`, or `1–366` in leap years), computed from calendar dates (`src/lib/progress.ts`).
 - **Progress Bar:** Two-segment horizontal bar (`src/App.tsx`) representing elapsed (`#001247`) vs. remaining (`#adebff`) portion of the year.
 - **Embeddable Widget** *(planned)*: Compact, standalone progress view embeddable on external pages or dashboards.
 
 ## Key Flows
-1. **View year progress:** Open `/` → see logo, `<year> Year Progress` title, today's date (`DD.MM.YYYY`), `day/total`, percentage, and filled progress bar (`src/App.tsx`).
-2. **Leap vs. common year calculation:** Render in a 365-day or 366-day year → total days and bar fill reflect `dayjs().isLeapYear()` (`src/App.tsx`).
+1. **View year progress:** Open `/` → see logo, `<year> Year Progress` title, today's date (`DD MMM YYYY`), `day/total`, percentage, and filled progress bar; values refresh every second (`src/App.tsx`, `src/hooks/useNow.ts`).
+2. **Leap vs. common year calculation:** Render in a 365-day or 366-day year → total days and percentage reflect the real length of the year (`src/lib/progress.ts`).
 3. **Responsive viewport rendering:** Open on mobile (`390×844`) or desktop (`1440×900`) → centered full-height layout (`h-svh`) with no horizontal overflow (`src/App.tsx`).
 4. **Browser metadata & favicon:** Load app → tab shows `Year Progress by MD`, `public/logo.svg` favicon, and `#FAFEFF` theme color (`public/index.html`).
