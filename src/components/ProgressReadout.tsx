@@ -17,7 +17,7 @@ export function ProgressReadout({
 	secondaryMeta,
 	ticks = DEFAULT_TICKS,
 }: ProgressReadoutProps) {
-	const [intPart, fracPart = '0000'] = formattedPercentage.split('.');
+	const [intPart, fracPart] = formattedPercentage.split('.');
 	const clamped = Math.min(100, Math.max(0, percentage));
 
 	return (
@@ -31,7 +31,7 @@ export function ProgressReadout({
 						className="font-mono-tabular text-2xl sm:text-3xl font-normal"
 						style={{ color: 'var(--muted)' }}
 					>
-						.{fracPart}%
+						{fracPart !== undefined ? `.${fracPart}%` : '%'}
 					</span>
 				</div>
 

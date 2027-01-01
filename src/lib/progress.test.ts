@@ -157,3 +157,26 @@ describe('getScaleProgress', () => {
 		expect(endOfDay.secondaryMeta).toBe('00H 00M LEFT');
 	});
 });
+
+
+describe('formatPercentage precision & day clockFormat', () => {
+	it('truncates to 0, 2, 4, and 6 decimal places without rounding up', () => {
+		expect(formatPercentage(99.9999999, 0)).toBe('99');
+		expect(formatPercentage(99.9999999, 2)).toBe('99.99');
+		expect(formatPercentage(99.9999999, 4)).toBe('99.9999');
+		expect(formatPercentage(99.9999999, 6)).toBe('99.999999');
+		expect(formatPercentage(12.3456789, 2)).toBe('12.34');
+	});
+
+	it('formats day clock in 12h AM/PM when requested', () => {
+		expect(getScaleProgress('day', new Date(2027, 0, 1, 0, 5), { clockFormat: '12h' }).primaryMeta).toBe(
+			'01 Jan 2027 · 12:05 AM',
+		);
+		expect(getScaleProgress('day', new Date(2027, 0, 1, 12, 30), { clockFormat: '12h' }).primaryMeta).toBe(
+			'01 Jan 2027 · 12:30 PM',
+		);
+		expect(getScaleProgress('day', new Date(2027, 0, 1, 15, 9), { clockFormat: '12h' }).primaryMeta).toBe(
+			'01 Jan 2027 · 3:09 PM',
+		);
+	});
+});
