@@ -2,11 +2,41 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
-		<link rel="icon" href="/logo.svg" />
+		<link rel="icon" type="image/svg+xml" href="/logo.svg" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<meta name="theme-color" content="#FAFEFF" />
-		<meta name="description" content="Progress of the year" />
-		<title>Year Progress by MD</title>
+		<meta name="theme-color" content="#F6F5F0" media="(prefers-color-scheme: light)" />
+		<meta name="theme-color" content="#0E0F12" media="(prefers-color-scheme: dark)" />
+		<meta
+			name="description"
+			content="Time passed, clearly. Live year progress in a minimalist precision scale."
+		/>
+		<meta property="og:title" content="Elapsed — Year Progress" />
+		<meta
+			property="og:description"
+			content="Time passed, clearly. Live year progress in a minimalist precision scale."
+		/>
+		<meta property="og:type" content="website" />
+		<meta property="og:url" content="https://year-progresss.web.app/" />
+		<meta name="twitter:card" content="summary" />
+		<meta name="twitter:title" content="Elapsed — Year Progress" />
+		<meta
+			name="twitter:description"
+			content="Time passed, clearly. Live year progress in a minimalist precision scale."
+		/>
+		<title>Elapsed — Year Progress</title>
+		<script>
+			(function () {
+				try {
+					var stored = localStorage.getItem('elapsed-theme');
+					var dark =
+						stored === 'dark' ||
+						(stored !== 'light' &&
+							window.matchMedia &&
+							window.matchMedia('(prefers-color-scheme: dark)').matches);
+					if (dark) document.documentElement.classList.add('dark');
+				} catch (e) {}
+			})();
+		</script>
 	</head>
 	<body>
 		<div id="root"></div>
