@@ -12,5 +12,5 @@ Updated: 2027-01-01
 | Static Hosting & CI | shipped | `firebase.json`, `.github/workflows/` | — | — | Firebase Hosting deploy on `main` merge and PR previews |
 | Elapsed — Rebranding & Redesign | shipped | `src/`, `index.html`, `public/logo.svg`, `vite.config.ts` | `docs/product/features/rebranding-redesign.md` | — | Vite + TS 5 + Vitest (S1), live progress engine (S2), Elapsed Swiss-grid UI & Light/Dark theme (S3) |
 | Additional Time Scales | shipped | `src/lib/progress.ts`, `src/lib/scale.ts`, `src/components/Header.tsx` | `docs/product/features/time-scales.md` | — | Year / Month / Week (ISO) / Day switcher + `?scale=` URL sync (PR #5) |
-| Embeddable Widget | specified | `src/lib/embed.ts`, `src/components/EmbedView.tsx`, `src/components/EmbedPanel.tsx`, `firebase.json` | `docs/product/features/embed-widget.md` | — | `/embed` (`card`/`compact`, theme, transparent bg) + in-app iframe builder (S1–S3) |
+| Embeddable Widget | shipped | `src/lib/embed.ts`, `src/components/EmbedView.tsx`, `src/components/EmbedPanel.tsx`, `firebase.json` | `docs/product/features/embed-widget.md` | — | `/embed` (`card`/`compact`, theme, transparent bg) + in-app iframe builder (PR #6) |
 | Sharing & Display Settings | idea | — | — | — | Shareable snapshots/links, themes (dark mode), preferences |
