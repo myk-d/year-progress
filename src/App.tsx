@@ -1,13 +1,15 @@
 import { Header } from './components/Header';
 import { ProgressReadout } from './components/ProgressReadout';
 import { useNow } from './hooks/useNow';
+import { useScale } from './hooks/useScale';
 import { useTheme } from './hooks/useTheme';
-import { formatPercentage, getYearProgress } from './lib/progress';
+import { formatPercentage, getScaleProgress } from './lib/progress';
 
 function App() {
 	const now = useNow();
+	const { scale, setScale } = useScale();
 	const { theme, toggleTheme } = useTheme();
-	const { year, percentage, dayOfYear, totalDays, daysLeft, dateLabel } = getYearProgress(now);
+	const { label, percentage, primaryMeta, secondaryMeta, ticks } = getScaleProgress(scale, now);
 	const formattedPercentage = formatPercentage(percentage);
 
 	return (
@@ -19,14 +21,20 @@ function App() {
 					borderColor: 'var(--line)',
 				}}
 			>
-				<Header activeScale="YEAR" theme={theme} onToggleTheme={toggleTheme} />
+				<Header
+					activeScale={scale}
+					onSelectScale={setScale}
+					theme={theme}
+					onToggleTheme={toggleTheme}
+				/>
 				<main>
 					<ProgressReadout
-						label={`${year} Year Progress`}
+						label={label}
 						percentage={percentage}
 						formattedPercentage={formattedPercentage}
-						primaryMeta={`${year} · DAY ${dayOfYear} / ${totalDays}`}
-						secondaryMeta={`${dateLabel} · ${daysLeft}D LEFT`}
+						primaryMeta={primaryMeta}
+						secondaryMeta={secondaryMeta}
+						ticks={ticks}
 					/>
 				</main>
 			</div>

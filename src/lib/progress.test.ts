@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatPercentage, getYearProgress } from './progress';
+import { formatPercentage, getScaleProgress, getYearProgress } from './progress';
 
 describe('getYearProgress', () => {
 	it('runs in a DST time zone', () => {
@@ -88,5 +88,72 @@ describe('formatPercentage', () => {
 		const { percentage } = getYearProgress(new Date(2027, 11, 31, 23, 59, 59, 999));
 
 		expect(formatPercentage(percentage)).toBe('99.9999');
+	});
+});
+
+
+describe('getScaleProgress', () => {
+	it('returns year scale progress with quarter ticks', () => {
+		const result = getScaleProgress('year', new Date(2027, 0, 1, 0, 0, 0));
+
+		expect(result).toEqual({
+			scale: 'year',
+			label: '2027 Year Progress',
+			percentage: 0,
+			primaryMeta: '2027 · DAY 1 / 365',
+			secondaryMeta: '01 Jan 2027 · 364D LEFT',
+			ticks: ['Q1', 'Q2', 'Q3', 'Q4', '100%'],
+		});
+	});
+
+	it('handles common and leap February for month scale', () => {
+		const commonFeb = getScaleProgress('month', new Date(2027, 1, 15, 0, 0, 0));
+		expect(commonFeb.percentage).toBeCloseTo((14 / 28) * 100, 5);
+		expect(commonFeb.primaryMeta).toBe('FEB 2027 · DAY 15 / 28');
+		expect(commonFeb.secondaryMeta).toBe('15 Feb 2027 · 13D LEFT');
+		expect(commonFeb.ticks).toEqual(['W1', 'W2', 'W3', 'W4', '100%']);
+
+		const leapFeb = getScaleProgress('month', new Date(2028, 1, 29, 0, 0, 0));
+		expect(leapFeb.primaryMeta).toBe('FEB 2028 · DAY 29 / 29');
+		expect(leapFeb.secondaryMeta).toBe('29 Feb 2028 · 0D LEFT');
+	});
+
+	it('computes ISO 8601 week progress starting on Monday', () => {
+		// 2027-01-01 is Friday (ISO week 53 of 2026, day 5 of 7).
+		const jan1 = getScaleProgress('week', new Date(2027, 0, 1, 0, 0, 0));
+		expect(jan1.primaryMeta).toBe('WEEK 53 · DAY 5 / 7');
+		expect(jan1.secondaryMeta).toBe('01 Jan 2027 · 2D LEFT');
+		expect(jan1.percentage).toBeCloseTo((4 / 7) * 100, 5);
+		expect(jan1.ticks).toEqual(['MON', 'TUE', 'WED', 'THU', 'FRI', 'SAT', 'SUN']);
+
+		// 2027-01-04 is Monday 00:00:00 (ISO week 01, day 1 of 7, 0%).
+		const mon = getScaleProgress('week', new Date(2027, 0, 4, 0, 0, 0));
+		expect(mon.percentage).toBe(0);
+		expect(mon.primaryMeta).toBe('WEEK 01 · DAY 1 / 7');
+		expect(mon.secondaryMeta).toBe('04 Jan 2027 · 6D LEFT');
+
+		// 2027-01-10 is Sunday 12:00:00 (day 7 of 7).
+		const sun = getScaleProgress('week', new Date(2027, 0, 10, 12, 0, 0));
+		expect(sun.primaryMeta).toBe('WEEK 01 · DAY 7 / 7');
+		expect(sun.secondaryMeta).toBe('10 Jan 2027 · 0D LEFT');
+		expect(sun.percentage).toBeCloseTo((6.5 / 7) * 100, 5);
+	});
+
+	it('computes day progress from midnight to midnight', () => {
+		const midnight = getScaleProgress('day', new Date(2027, 0, 1, 0, 0, 0));
+		expect(midnight.percentage).toBe(0);
+		expect(midnight.primaryMeta).toBe('01 Jan 2027 · 00:00');
+		expect(midnight.secondaryMeta).toBe('24H 00M LEFT');
+		expect(midnight.ticks).toEqual(['00', '06', '12', '18', '24']);
+
+		const noon = getScaleProgress('day', new Date(2027, 0, 1, 12, 0, 0));
+		expect(noon.percentage).toBe(50);
+		expect(noon.primaryMeta).toBe('01 Jan 2027 · 12:00');
+		expect(noon.secondaryMeta).toBe('12H 00M LEFT');
+
+		const endOfDay = getScaleProgress('day', new Date(2027, 0, 1, 23, 59, 59));
+		expect(endOfDay.percentage).toBeGreaterThan(99.99);
+		expect(endOfDay.percentage).toBeLessThan(100);
+		expect(endOfDay.secondaryMeta).toBe('00H 00M LEFT');
 	});
 });
