@@ -1,10 +1,48 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-* {
-	box-sizing: border-box;
-	font-family: 'Montserrat', serif;
+:root {
+	--bg: #f6f5f0;
+	--surface: #ffffff;
+	--ink: #121316;
+	--muted: #6b6d74;
+	--line: #dcdad2;
+	--track: #e7e5dd;
+	--accent: #e04a1d;
+	color-scheme: light;
+}
+
+.dark {
+	--bg: #0e0f12;
+	--surface: #15171c;
+	--ink: #f2f1ec;
+	--muted: #8a8d96;
+	--line: #262932;
+	--track: #1f222a;
+	--accent: #ff5a26;
+	color-scheme: dark;
+}
+
+@layer base {
+	* {
+		box-sizing: border-box;
+	}
+
+	html,
+	body {
+		margin: 0;
+		padding: 0;
+		background-color: var(--bg);
+		color: var(--ink);
+		font-family: 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif;
+		-webkit-font-smoothing: antialiased;
+	}
+}
+
+.font-mono-tabular {
+	font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+	font-variant-numeric: tabular-nums;
 }

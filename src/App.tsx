@@ -1,39 +1,34 @@
-import logo from './assets/logo.svg';
+import { Header } from './components/Header';
+import { ProgressReadout } from './components/ProgressReadout';
 import { useNow } from './hooks/useNow';
+import { useTheme } from './hooks/useTheme';
 import { formatPercentage, getYearProgress } from './lib/progress';
 
 function App() {
 	const now = useNow();
-	const { year, percentage, dayOfYear, totalDays, dateLabel } = getYearProgress(now);
+	const { theme, toggleTheme } = useTheme();
+	const { year, percentage, dayOfYear, totalDays, daysLeft, dateLabel } = getYearProgress(now);
+	const formattedPercentage = formatPercentage(percentage);
 
 	return (
-		<div className="flex flex-col items-center justify-center h-svh">
-			<div className="flex flex-col justify-self-center items-center justify-center">
-				<img src={logo} className="mb-4" alt="logo" />
-				<p className="font-bold text-cyan-900 text-xl">{year} Year Progress</p>
-				<p className="text-slate-600">Today is {dateLabel}</p>
-				<p className="font-medium">
-					{dayOfYear}/{totalDays}
-				</p>
-				<p className="font-medium tabular-nums">
-					{formatPercentage(percentage)}% - {year}
-				</p>
-				<div className="mt-4 flex items-center h-10 w-80 rounded-lg border-4 border-cyan-600 overflow-hidden bg-gray-200">
-					<div
-						className="h-full "
-						style={{
-							width: `${percentage}%`,
-							backgroundColor: '#001247',
-						}}
+		<div className="min-h-svh flex flex-col items-center justify-center px-4 py-8">
+			<div
+				className="w-full max-w-[680px] rounded-[4px] border transition-colors duration-200"
+				style={{
+					backgroundColor: 'var(--surface)',
+					borderColor: 'var(--line)',
+				}}
+			>
+				<Header activeScale="YEAR" theme={theme} onToggleTheme={toggleTheme} />
+				<main>
+					<ProgressReadout
+						label={`${year} Year Progress`}
+						percentage={percentage}
+						formattedPercentage={formattedPercentage}
+						primaryMeta={`${year} · DAY ${dayOfYear} / ${totalDays}`}
+						secondaryMeta={`${dateLabel} · ${daysLeft}D LEFT`}
 					/>
-					<div
-						className="h-full flex-grow"
-						style={{
-							width: `${100 - percentage}%`,
-							backgroundColor: '#adebff',
-						}}
-					/>
-				</div>
+				</main>
 			</div>
 		</div>
 	);
